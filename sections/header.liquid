@@ -669,6 +669,28 @@
     font-weight: 700;
   }
 
+  #shopify-section-{{ section.id }} :is(.header__primary-nav-link, .header-sidebar__linklist-button):is([href$="/collections/chic-friday-20-off"], [href$="/collections/mixes-adula"]) {
+    border: 1px solid #9f2428;
+    border-radius: 0.35rem;
+    background-color: #9f2428;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  #shopify-section-{{ section.id }} .header__primary-nav-link:is([href$="/collections/chic-friday-20-off"], [href$="/collections/mixes-adula"]) {
+    padding: 0.42rem 0.68rem;
+  }
+
+  #shopify-section-{{ section.id }} .header-sidebar__linklist-button:is([href$="/collections/chic-friday-20-off"], [href$="/collections/mixes-adula"]) {
+    margin-block: 0.25rem;
+    padding: 0.9rem 1rem;
+  }
+
+  #shopify-section-{{ section.id }} :is(.header__primary-nav-link, .header-sidebar__linklist-button):is([href$="/collections/chic-friday-20-off"], [href$="/collections/mixes-adula"]):is(:hover, :focus-visible) {
+    background-color: #7d1b20;
+    color: #fff;
+  }
+
 </style>
 
 <height-observer variable="header">
