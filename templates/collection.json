@@ -1,1 +1,58 @@
-{"sections":{"collection-banner":{"type":"collection-banner","settings":{}},"main":{"type":"main-collection","settings":{"color_scheme":"scheme-1","hide_product_information":false,"products_per_page":24,"products_per_row_mobile":"2","products_size_desktop":"medium","show_grid_mode_selector":false,"horizontal_spacing_factor":0.8,"vertical_spacing_factor":0.9,"filter_layout":"drawer","quick_links_menu":"","show_sort_by":true,"show_filters":true,"show_results_count":true,"show_filter_group_name":true,"show_filter_values_count":false,"open_filters_by_default":false}}},"order":["collection-banner","main"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "color_scheme": "",
+        "image": "shopify://shop_images/download_5.jpg",
+        "mobile_image": "shopify://shop_images/c2f4ae9d-0d2a-41e8-bbe4-52a0237fb7d9.png",
+        "image_size": "auto",
+        "allow_transparent_header": true,
+        "show_image": true,
+        "reveal": true,
+        "enable_parallax": true,
+        "show_collection_title": false,
+        "show_collection_description": false,
+        "show_breadcrumb": false,
+        "content_width": "xs",
+        "text_alignment": "center",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "hide_product_information": false,
+        "products_per_page": 24,
+        "products_per_row_mobile": "2",
+        "products_size_desktop": "medium",
+        "show_grid_mode_selector": false,
+        "horizontal_spacing_factor": 0.8,
+        "vertical_spacing_factor": 0.9,
+        "filter_layout": "drawer",
+        "quick_links_menu": "",
+        "show_sort_by": true,
+        "show_filters": true,
+        "show_results_count": true,
+        "show_filter_group_name": true,
+        "show_filter_values_count": false,
+        "open_filters_by_default": false
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main"
+  ]
+}
