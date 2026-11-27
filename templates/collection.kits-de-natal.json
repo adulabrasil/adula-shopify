@@ -11,6 +11,7 @@
   "sections": {
     "collection-banner": {
       "type": "collection-banner",
+      "custom_css": ["@media (max-width: 699px) { .content-over-media { display: block; min-height: 0; } .content-over-media img { display: block; width: 100%; height: auto; min-height: 0; max-height: none; object-fit: contain; transform: none !important; } }"],
       "settings": {
         "color_scheme": "",
         "image": "shopify://shop_images/COMPUTADOR.png",
