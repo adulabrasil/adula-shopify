@@ -588,41 +588,41 @@
       }
     },
     "adula_mixes_wFbMnN": {
-      "type": "adula-mixes",
+      "type": "featured-collections",
+      "name": "Kits Natal Adüla",
       "blocks": {
-        "mix_P4GPPQ": {
-          "type": "mix",
+        "kits_natal_collection": {
+          "type": "collection",
           "settings": {
-            "product": ""
-          }
-        },
-        "mix_KXWHmP": {
-          "type": "mix",
-          "settings": {
-            "product": ""
-          }
-        },
-        "mix_yn4wGG": {
-          "type": "mix",
-          "settings": {
-            "product": ""
+            "collection": "mixes-adula",
+            "products_count": 12,
+            "title": "Kits Natal Adüla",
+            "description": "Combinações pensadas para você. Chic sans effort.",
+            "link_url": "",
+            "link_text": "Ver todos os kits"
           }
         }
       },
       "block_order": [
-        "mix_P4GPPQ",
-        "mix_KXWHmP",
-        "mix_yn4wGG"
+        "kits_natal_collection"
       ],
-      "disabled": true,
-      "name": "Misturas Adüla",
+      "custom_css": [
+        "@media screen and (max-width: 699px) { .product-list--carousel { --product-list-card-width: min(300px, 78%); } }"
+      ],
       "settings": {
-        "eyebrow": "Curadoria Adüla",
-        "heading": "Kits Adüla",
-        "description": "<p>Combinações pensadas para você. Chic sans effort.</p>",
-        "background": "#fbf8f4",
-        "button_label": "Descubra nossos Kits",
-        "button_link": "shopify://collections/mixes-adula"
+        "color_scheme": "scheme-1",
+        "separate_section_with_border": false,
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 0.8,
+        "vertical_spacing_factor": 0.7,
+        "header_alignment": "center",
+        "heading_style": "h2",
+        "subheading": "",
+        "hide_collection_title": false,
+        "always_show_carousel_arrows": true
       }
     }
   },
@@ -634,6 +634,7 @@
     "adula-stories",
     "best-sellers",
     "campaign-banners",
+    "adula_mixes_wFbMnN",
     "new-arrivals",
     "love-paris",
     "google-reviews-summary",
@@ -644,7 +645,6 @@
     "sobre-adula",
     "guia-garantia",
     "trocas-devolucoes",
-    "onde-estamos",
-    "adula_mixes_wFbMnN"
+    "onde-estamos"
   ]
 }

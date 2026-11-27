@@ -6,6 +6,20 @@
       --product-list-vertical-spacing-factor: {{ section.settings.vertical_spacing_factor }};
     }
 
+    {%- if section.settings.always_show_carousel_arrows and section.settings.stack_products == false -%}
+      @media screen and (min-width: 1000px) {
+        #shopify-section-{{ section.id }} .floating-controls-container { position: relative; display: block; }
+        #shopify-section-{{ section.id }} .floating-controls-container:has(.is-scrollable) > .floating-controls-container__control {
+          position: absolute;
+          display: grid;
+          z-index: 2;
+          inset-block-start: 38%;
+        }
+        #shopify-section-{{ section.id }} carousel-prev-button.floating-controls-container__control { inset-inline-start: .5rem; }
+        #shopify-section-{{ section.id }} carousel-next-button.floating-controls-container__control { inset-inline-end: .5rem; }
+      }
+    {%- endif -%}
+
     @media screen and (min-width: 700px) {
       #shopify-section-{{ section.id }} {
         --product-list-items-per-row: {{ section.settings.products_per_row_desktop }};
@@ -46,6 +60,9 @@
               <h2 class="{{ section.settings.heading_style }}">
                 {{ section.blocks.first.settings.title | default: section.blocks.first.settings.collection.title | default: 'Collection' }}
               </h2>
+              {%- if section.blocks.first.settings.description != blank -%}
+                <p>{{ section.blocks.first.settings.description }}</p>
+              {%- endif -%}
             {%- endif -%}
           </div>
         {%- endunless -%}
@@ -76,7 +93,7 @@
               {%- else -%}
                 {%- assign product_carousel_id = 'featured-collections-product-list-carousel-' | append: block.id -%}
 
-                <product-list class="floating-controls-container floating-controls-container--inside floating-controls-container--on-hover">
+                <product-list class="floating-controls-container floating-controls-container--inside{% unless section.settings.always_show_carousel_arrows %} floating-controls-container--on-hover{% endunless %}">
                   <carousel-prev-button class="floating-controls-container__control" aria-controls="{{ product_carousel_id }}">
                     <button type="button" class="prev-next-button prev-next-button--prev circle-button hover:animate-icon-inline" disabled>
                       <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
@@ -155,6 +172,13 @@
       "id": "stack_products",
       "label": "t:global.product_list.stack_products",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "always_show_carousel_arrows",
+      "label": "Mostrar setas do carrossel no computador",
+      "default": false,
+      "visible_if": "{{ section.settings.stack_products == false }}"
     },
     {
       "type": "select",
@@ -285,6 +309,11 @@
           "id": "title",
           "label": "t:global.text.heading",
           "info": "t:sections.featured_collections.blocks.collection.title_info"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "description",
+          "label": "Descrição abaixo do título"
         },
         {
           "type": "url",
