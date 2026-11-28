@@ -12,6 +12,18 @@
     "hero": {
       "type": "adula-hero-carousel",
       "blocks": {
+        "slide_EqQfVk": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/3fa33daa-855b-43ba-8ecb-5e618878048a.png",
+            "image_mobile": "shopify://shop_images/Chic_Friday__joias_com_20_OFF.png",
+            "eyebrow": "",
+            "heading": "Chic Friday 20% OFF",
+            "text": "",
+            "button_label": "Conheça",
+            "link": "https://www.adulabrasil.com/collections/chic-friday-20-off"
+          }
+        },
         "slide_LB4tim": {
           "type": "slide",
           "settings": {
@@ -74,6 +86,7 @@
         }
       },
       "block_order": [
+        "slide_EqQfVk",
         "slide_LB4tim",
         "slide_WNWzHK",
         "amuletos-paris",
