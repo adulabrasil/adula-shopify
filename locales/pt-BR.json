@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "404": {
     "general": {
@@ -122,7 +131,8 @@
     "price": {
       "regular_price": "Preço normal",
       "sale_price": "Preço promocional",
-      "from_price_html": "De {{ price_min }}"
+      "from_price_html": "De {{ price_min }}",
+      "adula_mix_cart_price": "{{ price }} com {{ percent }}% OFF no carrinho"
     },
     "quantity": {
       "label": "Quantidade",

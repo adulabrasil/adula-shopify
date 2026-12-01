@@ -115,6 +115,7 @@
       {%- endif -%}
 
       {%- if settings.product_price_strategy == 'from_price' -%}
+        {%- assign show_mix_from_price = true -%}
         <sale-price class="{% if is_variant_on_sale %}{{ on_sale_price_classes }}{% else %}{{ regular_price_classes }}{% endif %}">
           <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
           {{- 'product.price.from_price_html' | t: price_min: variant_price -}}
@@ -175,6 +176,30 @@
     {%- assign pix_price = payment_item.price | times: 0.97 -%}
     {%- assign installment_price = payment_item.price | divided_by: 4.0 -%}
     <div class="adula-payment-conditions{% if context == 'product' %} adula-payment-conditions--product{% endif %}" aria-label="Condições de pagamento">
+      {%- assign mix_discount_percentage = settings.adula_mix_discount_percentage | default: 0 -%}
+      {%- if mix_discount_percentage > 0 and payment_item.available -%}
+        {%- assign priced_product = payment_item.product | default: product -%}
+        {%- assign priced_collections = priced_product.collections | map: 'handle' -%}
+        {%- if priced_collections contains 'mixes-adula' -%}
+          {%- liquid
+            assign mix_discount_amount = payment_item.price | times: mix_discount_percentage | divided_by: 100.0 | round
+            assign mix_cart_price = payment_item.price | minus: mix_discount_amount
+
+            if settings.currency_code_enabled
+              assign mix_cart_price_label = mix_cart_price | money_with_currency
+            else
+              assign mix_cart_price_label = mix_cart_price | money
+            endif
+
+            if show_mix_from_price
+              assign mix_cart_price_label = 'product.price.from_price_html' | t: price_min: mix_cart_price_label
+            endif
+          -%}
+          <p class="text-on-sale" data-adula-mix-cart-price>
+            {{- 'product.price.adula_mix_cart_price' | t: price: mix_cart_price_label, percent: mix_discount_percentage -}}
+          </p>
+        {%- endif -%}
+      {%- endif -%}
       <p class="adula-payment-conditions__installment">
         em até <strong>4x de {{ installment_price | money }}</strong> <span>sem juros</span>
       </p>
