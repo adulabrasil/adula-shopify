@@ -855,5 +855,21 @@
         "info": "t:theme_settings.favicon.image_info"
       }
     ]
+  },
+  {
+    "name": "Promoção dos Kits Adüla",
+    "settings": [
+      {
+        "type": "range",
+        "id": "adula_mix_discount_percentage",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "%",
+        "label": "Desconto exibido nos kits",
+        "default": 5,
+        "info": "Mostra uma estimativa do desconto automático da coleção Mixes Adüla. Use o mesmo percentual cadastrado em Descontos no admin. Defina 0 para ocultar o aviso."
+      }
+    ]
   }
 ]
