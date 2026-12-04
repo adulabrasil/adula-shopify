@@ -590,6 +590,7 @@
     },
     "quem-somos": {
       "type": "custom-liquid",
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-1",
         "separate_section_with_border": false,
