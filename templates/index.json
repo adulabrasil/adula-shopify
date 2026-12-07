@@ -12,6 +12,18 @@
     "hero": {
       "type": "adula-hero-carousel",
       "blocks": {
+        "slide_KRztJn": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Adula_Bedazzling_Banner_Desktop_Shopify.jpg",
+            "image_mobile": "shopify://shop_images/Adula_Bedazzling_Banner_Mobile_Shopify.jpg",
+            "eyebrow": "",
+            "heading": "Destaque Adüla",
+            "text": "",
+            "button_label": "Conheça",
+            "link": ""
+          }
+        },
         "slide_LB4tim": {
           "type": "slide",
           "settings": {
@@ -59,26 +71,14 @@
             "button_label": "Uma coleção de fios de cetim coloridos e de pedras de vidro de alta qualidade. Uma coleção para as Fashionistas.",
             "link": "shopify://collections/fios-de-luz"
           }
-        },
-        "slide_Eb3Rzk": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/3desktop.png",
-            "image_mobile": "shopify://shop_images/5.png",
-            "eyebrow": "Boho Chic uma coleção Boho de pedras naturais",
-            "heading": "Boho Chic",
-            "text": "<p>Uma coleção muito especial de pedras naturais</p>",
-            "button_label": "Conheça",
-            "link": "shopify://collections/boho-minimalista"
-          }
         }
       },
       "block_order": [
+        "slide_KRztJn",
         "slide_LB4tim",
         "slide_WNWzHK",
         "amuletos-paris",
-        "slide_Fqq6fr",
-        "slide_Eb3Rzk"
+        "slide_Fqq6fr"
       ],
       "settings": {
         "autoplay": true,
