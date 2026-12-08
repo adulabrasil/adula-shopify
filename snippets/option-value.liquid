@@ -14,7 +14,7 @@
   @param {boolean} [hide_if_disabled] - if true, the option value will not be rendered if the option value is disabled
   @param {string} [id_prefix] - an optional prefix to be used to dissociate the ID
   @param {boolean} [show_swatch] - if set to true, show the colors as a small tile (block specific)
-  @param {string} [swatch_background] - a CSS background when the option has no Shopify swatch
+  @param {boolean} [bedazzling_swatch] - use the Bedazzling colors when the option has no Shopify swatch
   @param {boolean} [show_tooltip] - if set to true, display a tooltip on hover (color swatch specific)
   @param {object} [color_metaobject] - a color metaobject used when directly working with it instead of an option
   @param {object} [image] - a specific image to use for the thumbnail (thumbnail specific)
@@ -63,6 +63,27 @@
 
     if white_label == downcase_label
       assign is_swatch_white = true
+    endif
+
+    assign swatch_background = null
+
+    if bedazzling_swatch
+      case downcase_label
+        when 'rosa'
+          assign swatch_background = '#c87599'
+        when 'verde'
+          assign swatch_background = '#65816b'
+        when 'cristal'
+          assign swatch_background = 'linear-gradient(135deg, #f8f8f8, #b9bec5, #f8f8f8)'
+        when 'rubi'
+          assign swatch_background = '#9c2345'
+        when 'champanhe'
+          assign swatch_background = '#d6b38b'
+        when 'amarelo'
+          assign swatch_background = '#e5bf50'
+        when 'azul'
+          assign swatch_background = '#5889b2'
+      endcase
     endif
 
     if swatch.image != blank
