@@ -14,6 +14,7 @@
   @param {boolean} [hide_if_disabled] - if true, the option value will not be rendered if the option value is disabled
   @param {string} [id_prefix] - an optional prefix to be used to dissociate the ID
   @param {boolean} [show_swatch] - if set to true, show the colors as a small tile (block specific)
+  @param {string} [swatch_background] - a CSS background when the option has no Shopify swatch
   @param {boolean} [show_tooltip] - if set to true, display a tooltip on hover (color swatch specific)
   @param {object} [color_metaobject] - a color metaobject used when directly working with it instead of an option
   @param {object} [image] - a specific image to use for the thumbnail (thumbnail specific)
@@ -73,6 +74,8 @@
       if swatch.color.rgb == '255 255 255' or swatch.color.value.rgb == '255 255 255'
         assign is_swatch_white = true
       endif
+    elsif swatch_background != blank
+      assign swatch_style = '--swatch-background: ' | append: swatch_background
     else
       # When color or image is not explicitly passed, we parse the config
       assign swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />'
