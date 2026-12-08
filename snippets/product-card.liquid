@@ -59,6 +59,23 @@
     endfor
   endif
 
+  assign card_color_display = settings.product_color_display
+  assign bedazzling_card = false
+
+  if request.page_type == 'collection' and collection.handle == 'bedazzling'
+    assign bedazzling_card = true
+    assign card_color_display = 'swatch'
+    assign stone_option = product.options_by_name['pedra']
+    assign color_option = product.options_by_name['cor']
+    assign matched_product_option = null
+
+    if stone_option.values.size > 1
+      assign matched_product_option = stone_option
+    elsif color_option.values.size > 1
+      assign matched_product_option = color_option
+    endif
+  endif
+
   assign needs_quick_buy_modal = false
 
   if product.selling_plan_groups.size > 0
@@ -230,64 +247,59 @@
       </div>
     {%- endif -%}
 
-    {%- if show_swatches and settings.product_color_display != 'hide' -%}
-      {%- liquid
-        assign matched_product_option = null
-        assign color_label_list = 'general.label.color' | t | replace: ', ', ',' | downcase | split: ','
+    {%- if show_swatches and card_color_display != 'hide' and matched_product_option != blank -%}
+      {%- case card_color_display -%}
+        {%- when 'count' -%}
+          <p class="smallcaps text-subdued">{{- 'product.general.available_colors_count' | t: count: matched_product_option.values.size -}}</p>
 
-        # First, we try to find an option named explicitly "color" in the store's language
-        for color_label in color_label_list
-          if product.options_by_name[color_label] != blank
-            assign matched_product_option = product.options_by_name[color_label]
-            break
-          endif
-        endfor
+        {%- when 'swatch' -%}
+          <fieldset class="h-stack wrap justify-center gap-1"{% if bedazzling_card %} data-bedazzling-swatches{% endif %}>
+            <legend class="sr-only">{{ matched_product_option.name }}</legend>
 
-        # If we didn't find an option named "color", we try to find an option that has swatches, as this is probably
-        # the color option that the merchant want to use for swatches
-        if matched_product_option == blank
-          for product_option in product.options_with_values
-            assign values_with_swatch = product_option.values | where: 'swatch'
+            {%- capture param_name -%}swatch-{{ quick_buy_context }}-{{ section.id }}-{{ block.id }}-{{ product.id }}-{{ matched_product_option.position }}{%- endcapture -%}
 
-            if values_with_swatch.size > 0
-              assign matched_product_option = product_option
-              break
-            endif
-          endfor
-        endif
-      -%}
+            {%- liquid
+              for option_value in matched_product_option.values
+                assign swatch_background = null
 
-      {%- if matched_product_option != blank -%}
-        {%- case settings.product_color_display -%}
-          {%- when 'count' -%}
-            <p class="smallcaps text-subdued">{{- 'product.general.available_colors_count' | t: count: matched_product_option.values.size -}}</p>
+                if bedazzling_card
+                  assign color_name = option_value.name | downcase | strip
 
-          {%- when 'swatch' -%}
-            <fieldset class="h-stack wrap justify-center gap-1">
-              <legend class="sr-only">{{ matched_product_option.name }}</legend>
+                  case color_name
+                    when 'rosa'
+                      assign swatch_background = '#c87599'
+                    when 'verde'
+                      assign swatch_background = '#65816b'
+                    when 'cristal'
+                      assign swatch_background = 'linear-gradient(135deg, #f8f8f8, #b9bec5, #f8f8f8)'
+                    when 'rubi'
+                      assign swatch_background = '#9c2345'
+                    when 'champanhe'
+                      assign swatch_background = '#d6b38b'
+                    when 'amarelo'
+                      assign swatch_background = '#e5bf50'
+                    when 'azul'
+                      assign swatch_background = '#5889b2'
+                  endcase
+                endif
 
-              {%- capture param_name -%}swatch-{{ quick_buy_context }}-{{ section.id }}-{{ block.id }}-{{ product.id }}-{{ matched_product_option.position }}{%- endcapture -%}
+                render 'option-value', type: 'swatch', option_value: option_value, param_name: param_name, option_position: matched_product_option.position, output_variant_media: true, size: 'sm', swatch_background: swatch_background, show_tooltip: bedazzling_card
+              endfor
+            -%}
+          </fieldset>
 
-              {%- liquid
-                for option_value in matched_product_option.values
-                  render 'option-value', type: 'swatch', option_value: option_value, param_name: param_name, option_position: matched_product_option.position, output_variant_media: true, size: 'sm'
-                endfor
-              -%}
-            </fieldset>
+          <div hidden>
+            {%- for option_value in matched_product_option.values -%}
+              {%- assign price_variant = option_value.variant -%}
 
-            <div hidden>
-              {%- for option_value in matched_product_option.values -%}
-                {%- assign price_variant = option_value.variant -%}
-
-                {%- if price_variant != blank -%}
-                  <template data-product-card-price-template="{{ price_variant.id }}">
-                    {%- render 'price-list', variant: price_variant, context: 'card' -%}
-                  </template>
-                {%- endif -%}
-              {%- endfor -%}
-            </div>
-        {%- endcase -%}
-      {%- endif -%}
+              {%- if price_variant != blank -%}
+                <template data-product-card-price-template="{{ price_variant.id }}">
+                  {%- render 'price-list', variant: price_variant, context: 'card' -%}
+                </template>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+      {%- endcase -%}
     {%- endif -%}
 
     {%- if show_rating -%}
