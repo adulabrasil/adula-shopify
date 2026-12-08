@@ -33,6 +33,13 @@
 
   if context == 'main_product'
     assign is_main_product = true
+
+    for product_collection in product.collections
+      if product_collection.handle == 'bedazzling'
+        assign is_bedazzling_product = true
+        break
+      endif
+    endfor
   endif
 -%}
 
@@ -81,6 +88,15 @@
 
         if variant_image_options contains option_downcase
           assign resolved_option_selector_style = 'variant_image'
+        endif
+
+        assign bedazzling_swatch = false
+
+        if is_bedazzling_product and option.values.size > 1
+          if option_downcase == 'cor' or option_downcase == 'pedra'
+            assign bedazzling_swatch = true
+            assign resolved_option_selector_style = 'swatch'
+          endif
         endif
       %}
 
@@ -227,7 +243,7 @@
                       render 'option-value', type: 'thumbnail', form: form_id, option_value: option_value, param_name: name, option_position: option.position, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: is_main_product, id_prefix: forloop.index
                     endif
                   when 'swatch'
-                    render 'option-value', type: 'swatch', form: form_id, option_value: option_value, param_name: name, option_position: option.position, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: is_main_product, id_prefix: forloop.index
+                    render 'option-value', type: 'swatch', form: form_id, option_value: option_value, param_name: name, option_position: option.position, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: is_main_product, id_prefix: forloop.index, bedazzling_swatch: bedazzling_swatch, show_tooltip: bedazzling_swatch
                   when 'swatch_underline'
                     render 'option-value', type: 'swatch_underline', form: form_id, option_value: option_value, param_name: name, option_position: option.position, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: is_main_product, id_prefix: forloop.index
                   when 'block'

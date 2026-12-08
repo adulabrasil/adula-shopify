@@ -260,30 +260,7 @@
 
             {%- liquid
               for option_value in matched_product_option.values
-                assign swatch_background = null
-
-                if bedazzling_card
-                  assign color_name = option_value.name | downcase | strip
-
-                  case color_name
-                    when 'rosa'
-                      assign swatch_background = '#c87599'
-                    when 'verde'
-                      assign swatch_background = '#65816b'
-                    when 'cristal'
-                      assign swatch_background = 'linear-gradient(135deg, #f8f8f8, #b9bec5, #f8f8f8)'
-                    when 'rubi'
-                      assign swatch_background = '#9c2345'
-                    when 'champanhe'
-                      assign swatch_background = '#d6b38b'
-                    when 'amarelo'
-                      assign swatch_background = '#e5bf50'
-                    when 'azul'
-                      assign swatch_background = '#5889b2'
-                  endcase
-                endif
-
-                render 'option-value', type: 'swatch', option_value: option_value, param_name: param_name, option_position: matched_product_option.position, output_variant_media: true, size: 'sm', swatch_background: swatch_background, show_tooltip: bedazzling_card
+                render 'option-value', type: 'swatch', option_value: option_value, param_name: param_name, option_position: matched_product_option.position, output_variant_media: true, size: 'sm', bedazzling_swatch: bedazzling_card, show_tooltip: bedazzling_card
               endfor
             -%}
           </fieldset>
