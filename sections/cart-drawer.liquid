@@ -22,14 +22,23 @@
       assign adula_benefit_total = cart.total_price
       assign adula_southeast_threshold = 19900
       assign adula_brazil_threshold = 29900
+      assign adula_keychain_threshold = 19900
+      assign adula_tray_threshold = 39900
 
       assign adula_shipping_progress = adula_benefit_total | times: 100.0 | divided_by: adula_brazil_threshold
       if adula_shipping_progress > 100
         assign adula_shipping_progress = 100
       endif
 
+      assign adula_gift_progress = adula_benefit_total | times: 100.0 | divided_by: adula_tray_threshold
+      if adula_gift_progress > 100
+        assign adula_gift_progress = 100
+      endif
+
       assign adula_remaining_southeast = adula_southeast_threshold | minus: adula_benefit_total
       assign adula_remaining_brazil = adula_brazil_threshold | minus: adula_benefit_total
+      assign adula_remaining_keychain = adula_keychain_threshold | minus: adula_benefit_total
+      assign adula_remaining_tray = adula_tray_threshold | minus: adula_benefit_total
     -%}
 
     <div class="adula-cart-benefits" aria-live="polite">
@@ -57,6 +66,34 @@
           <span>Brasil · R$ 299</span>
         </div>
       </div>
+
+      {%- comment -%}Progresso de brindes temporariamente pausado durante a Chic Friday.{%- endcomment -%}
+      {%- comment -%}
+      <div class="adula-cart-benefit">
+        <div class="adula-cart-benefit__topline">
+          <span class="adula-cart-benefit__eyebrow">SEUS BRINDES</span>
+          <span class="adula-cart-benefit__status text-sm">
+            {%- if adula_benefit_total >= adula_tray_threshold -%}
+              Bandeja conquistada ✓
+            {%- elsif adula_benefit_total >= adula_keychain_threshold -%}
+              Chaveiro conquistado ✓ · faltam {{ adula_remaining_tray | money }}
+            {%- else -%}
+              Faltam {{ adula_remaining_keychain | money }} para o Chaveiro
+            {%- endif -%}
+          </span>
+        </div>
+
+        <div class="adula-cart-benefit__track" role="progressbar" aria-label="Progresso para brindes" aria-valuemin="0" aria-valuemax="399" aria-valuenow="{{ adula_benefit_total | divided_by: 100 }}">
+          <span class="adula-cart-benefit__fill" style="width: {{ adula_gift_progress }}%;"></span>
+          <span class="adula-cart-benefit__mark" style="left: 49.87%;" aria-hidden="true"></span>
+        </div>
+
+        <div class="adula-cart-benefit__labels text-xs text-subdued">
+          <span>Chaveiro · R$ 199</span>
+          <span>Bandeja · R$ 399</span>
+        </div>
+      </div>
+      {%- endcomment -%}
     </div>
 
     <style>

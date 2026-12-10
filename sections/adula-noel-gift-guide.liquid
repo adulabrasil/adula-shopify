@@ -1,0 +1,258 @@
+{%- if section.settings.enabled -%}
+  {%- style -%}
+    {{ section.settings.display_font | font_face: font_display: 'swap' }}
+    #NoelGuide-{{ section.id }} {
+      --noel-accent: {{ section.settings.noel_red }};
+      --noel-deep: {{ section.settings.bordeaux }};
+      --noel-gold: {{ section.settings.champagne }};
+      --noel-paper: {{ section.settings.cream }};
+      --noel-serif: {{ section.settings.display_font.family }}, {{ section.settings.display_font.fallback_families }};
+    }
+  {%- endstyle -%}
+  <div id="NoelGuide-{{ section.id }}" class="adula-noel" aria-labelledby="NoelHeading-{{ section.id }}">
+    <div class="adula-noel__inner">
+      <header class="adula-noel__header">
+        <p class="adula-noel__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        <h2 id="NoelHeading-{{ section.id }}" class="adula-noel__heading">{{ section.settings.heading | escape }}</h2>
+        <p class="adula-noel__subtitle">{{ section.settings.subtitle | escape }}</p>
+      </header>
+      <ul class="adula-noel__grid" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign gift_collection = block.settings.collection -%}
+          {%- if gift_collection != blank -%}
+            <li class="adula-noel__item" {{ block.shopify_attributes }}>
+              <a class="adula-noel__card" href="{{ gift_collection.url }}">
+                <svg class="adula-noel__bow" viewBox="0 0 120 64" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M58 29C43 7 18 3 18 18c0 14 25 16 40 13M62 29C77 7 102 3 102 18c0 14-25 16-40 13M57 33c-6 12-15 19-25 23l2-9-10 1c10-5 20-11 31-17M63 33c6 12 15 19 25 23l-2-9 10 1c-10-5-20-11-31-17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M56 26c2-1 6-1 8 0l1 8c-3 2-7 2-10 0l1-8Z" fill="currentColor"/>
+                </svg>
+                <span class="adula-noel__label">{{ block.settings.label | escape }}</span>
+                <span class="adula-noel__price">{{ block.settings.budget | times: 100 | money_without_trailing_zeros }}</span>
+                <span class="adula-noel__cta">{{ block.settings.cta | escape }}<span aria-hidden="true">↗</span></span>
+              </a>
+            </li>
+          {%- elsif request.design_mode -%}
+            <li class="adula-noel__item" {{ block.shopify_attributes }}>
+              <div class="adula-noel__card"><span class="adula-noel__label">{{ block.settings.label | escape }}</span><span class="adula-noel__price">{{ block.settings.budget | times: 100 | money_without_trailing_zeros }}</span></div>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      <div class="adula-noel__gifting">
+        <p class="adula-noel__affection">{{ section.settings.affection | escape }}</p>
+        <p class="adula-noel__wrap">{{ section.settings.gift_wrap | escape }}</p>
+      </div>
+      <div class="adula-noel__shipping">
+        <p class="adula-noel__shipping-title">{{ section.settings.shipping_title | escape }}</p>
+        <div class="adula-noel__shipping-regions"><p>{{ section.settings.shipping_southeast | escape }}</p><p>{{ section.settings.shipping_other | escape }}</p></div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% style %}
+  .adula-noel { background: var(--noel-paper); color: var(--noel-deep); padding: clamp(36px, 4.4vw, 64px) max(18px, 4vw) 32px; }
+  .adula-noel__inner { max-width: 1280px; margin-inline: auto; }
+  .adula-noel__header { text-align: center; margin-bottom: 32px; }
+  .adula-noel__eyebrow { margin: 0 0 10px; font-size: 11px; font-weight: 600; line-height: 1.5; letter-spacing: .25em; }
+  .adula-noel__heading { margin: 0; font-family: var(--noel-serif); font-weight: 400; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.08; letter-spacing: -.02em; text-transform: none; text-wrap: balance; }
+  .adula-noel__subtitle { margin: 14px 0 0; font-size: 15px; line-height: 1.6; text-wrap: balance; }
+  .adula-noel__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: 0; margin: 0; list-style: none; }
+  .adula-noel__item { min-width: 0; }
+  .adula-noel__card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 274px; height: 100%; padding: 26px 16px 30px; background: var(--noel-accent); color: var(--noel-paper); text-align: center; text-decoration: none; }
+  .adula-noel__item:nth-child(even) .adula-noel__card { background: var(--noel-deep); }
+  .adula-noel__card::before { position: absolute; inset: 9px; border: 1px solid var(--noel-gold); content: ''; pointer-events: none; }
+  .adula-noel__card:hover { background: var(--noel-deep); }
+  .adula-noel__card:focus-visible { outline: 3px solid var(--noel-deep); outline-offset: 4px; }
+  .adula-noel__bow { width: 91px; height: 49px; color: var(--noel-gold); margin-bottom: 12px; flex: none; }
+  .adula-noel__label { font-size: 13px; line-height: 1.5; letter-spacing: .04em; }
+  .adula-noel__price { display: block; margin-top: 1px; font-family: var(--noel-serif); font-weight: 400; font-size: clamp(40px, 4.5vw, 62px); line-height: 1.13; white-space: nowrap; }
+  .adula-noel__cta { display: inline-flex; gap: 10px; align-items: center; margin-top: 22px; padding-bottom: 5px; border-bottom: 1px solid var(--noel-gold); font-size: 10px; line-height: 1.5; font-weight: 600; letter-spacing: .16em; }
+  .adula-noel__gifting { display: flex; align-items: center; justify-content: center; gap: 32px; margin: 26px 0; text-align: center; }
+  .adula-noel__affection { margin: 0; font-family: var(--noel-serif); font-size: 27px; line-height: 1.2; }
+  .adula-noel__wrap { margin: 0; font-size: 13px; line-height: 1.5; }
+  .adula-noel__shipping { display: flex; justify-content: center; align-items: center; gap: 28px; padding: 19px 24px; background: var(--noel-deep); color: var(--noel-paper); }
+  .adula-noel__shipping-title { margin: 0; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: .15em; }
+  .adula-noel__shipping-regions { display: flex; gap: 24px; }
+  .adula-noel__shipping-regions p { margin: 0; font-size: 12px; line-height: 1.6; }
+  @media (max-width: 749px) {
+    .adula-noel { padding: 34px 18px 24px; }
+    .adula-noel__header { margin-bottom: 24px; }
+    .adula-noel__subtitle { max-width: 290px; margin: 12px auto 0; font-size: 13px; }
+    .adula-noel__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .adula-noel__card { min-height: 208px; padding: 20px 10px 22px; }
+    .adula-noel__card::before { inset: 6px; }
+    .adula-noel__bow { width: 68px; height: 37px; margin-bottom: 8px; }
+    .adula-noel__label { font-size: 11px; }
+    .adula-noel__price { font-size: clamp(33px, 9.5vw, 43px); }
+    .adula-noel__cta { font-size: 9px; margin-top: 16px; gap: 6px; letter-spacing: .11em; }
+    .adula-noel__gifting { flex-direction: column; gap: 8px; margin: 22px 0; }
+    .adula-noel__affection { font-size: 25px; }
+    .adula-noel__wrap { font-size: 12px; }
+    .adula-noel__shipping { flex-direction: column; gap: 8px; padding: 17px 12px; }
+    .adula-noel__shipping-regions { flex-direction: column; gap: 0; text-align: center; }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Noël — Guide des Cadeaux",
+  "tag": "section",
+  "class": "adula-noel-section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Exibir guia de Natal",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Assinatura",
+      "default": "NOËL BY ADÜLA"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Le Guide des Cadeaux"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Presentes delicados para todos os orçamentos."
+    },
+    {
+      "type": "text",
+      "id": "affection",
+      "label": "Mensagem de carinho",
+      "default": "Adule, quem você ama."
+    },
+    {
+      "type": "text",
+      "id": "gift_wrap",
+      "label": "Embalagem",
+      "default": "Embalagem de presente por nossa conta."
+    },
+    {
+      "type": "text",
+      "id": "shipping_title",
+      "label": "Título do frete",
+      "default": "FRETE GRÁTIS"
+    },
+    {
+      "type": "text",
+      "id": "shipping_southeast",
+      "label": "Frete Sudeste",
+      "default": "Sudeste a partir de R$199."
+    },
+    {
+      "type": "text",
+      "id": "shipping_other",
+      "label": "Frete demais regiões",
+      "default": "Demais regiões a partir de R$299."
+    },
+    {
+      "type": "font_picker",
+      "id": "display_font",
+      "label": "Fonte serifada",
+      "default": "cormorant_n4"
+    },
+    {
+      "type": "color",
+      "id": "noel_red",
+      "label": "Vermelho Noël",
+      "default": "#861B25"
+    },
+    {
+      "type": "color",
+      "id": "bordeaux",
+      "label": "Bordeaux",
+      "default": "#650E19"
+    },
+    {
+      "type": "color",
+      "id": "champagne",
+      "label": "Champanhe",
+      "default": "#D8B98B"
+    },
+    {
+      "type": "color",
+      "id": "cream",
+      "label": "Creme",
+      "default": "#FAF5ED"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "budget",
+      "name": "Faixa de presente",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Coleção existente"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Texto acima do valor",
+          "default": "Presentes até"
+        },
+        {
+          "type": "number",
+          "id": "budget",
+          "label": "Valor exibido em reais",
+          "default": 99
+        },
+        {
+          "type": "text",
+          "id": "cta",
+          "label": "Chamada para ação",
+          "default": "DESCOBRIR"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Noël — Guide des Cadeaux",
+      "blocks": [
+        {
+          "type": "budget",
+          "settings": {
+            "budget": 99
+          }
+        },
+        {
+          "type": "budget",
+          "settings": {
+            "budget": 199
+          }
+        },
+        {
+          "type": "budget",
+          "settings": {
+            "budget": 299
+          }
+        },
+        {
+          "type": "budget",
+          "settings": {
+            "budget": 399
+          }
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}
+

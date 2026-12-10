@@ -67,7 +67,7 @@
                 {%- render 'icon' with 'chevron-right', width: 12, direction_aware: true -%}
               </button>
             {%- else -%}
-              <a href="{{ link.url }}" class="header-sidebar__linklist-button{% if link_title_downcase == 'bedazzling' %} header-sidebar__linklist-button--bedazzling{% endif %}{% if section.settings.sidebar_text_font == 'heading' %} h6{% endif %}">
+              <a href="{{ link.url }}" class="header-sidebar__linklist-button {% if section.settings.sidebar_text_font == 'heading' %}h6{% endif %}">
                 {{- link.title -}}
               </a>
             {%- endif -%}

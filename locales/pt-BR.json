@@ -131,8 +131,7 @@
     "price": {
       "regular_price": "Preço normal",
       "sale_price": "Preço promocional",
-      "from_price_html": "De {{ price_min }}",
-      "adula_mix_cart_price": "{{ price }} com {{ percent }}% OFF no carrinho"
+      "from_price_html": "De {{ price_min }}"
     },
     "quantity": {
       "label": "Quantidade",
