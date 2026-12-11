@@ -427,7 +427,11 @@
   /* Match the main Adüla logo to the announcement-bar brown.
      The transparent logo is intentionally excluded so it stays legible over hero imagery. */
   #shopify-section-{{ section.id }} .header__logo-image:not(.header__logo-image--transparent) {
+    {%- if section.settings.preserve_logo_colors -%}
+      filter: none;
+    {%- else -%}
     filter: brightness(0) saturate(100%) invert(18%) sepia(26%) saturate(1465%) hue-rotate(337deg) brightness(91%) contrast(91%);
+    {%- endif -%}
   }
 
   #shopify-section-{{ section.id }} .header__support-link {
@@ -1161,6 +1165,13 @@
       "info": "t:sections.header.logo_size_recommendation"
     },
     {
+      "type": "checkbox",
+      "id": "preserve_logo_colors",
+      "label": "Preservar cores originais da logo",
+      "info": "Ative para logos coloridas, como a arte de Natal.",
+      "default": false
+    },
+    {
       "type": "range",
       "id": "logo_max_width",
       "min": 20,
@@ -1507,3 +1518,5 @@
   ]
 }
 {% endschema %}
+
+
