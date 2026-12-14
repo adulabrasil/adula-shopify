@@ -1622,7 +1622,6 @@ var GiftOptions = class extends HTMLElement {
 
   async save() {
     const lineKey = this.getAttribute("data-line-key");
-    const lineNumber = Number(this.getAttribute("data-line-number"));
     let properties = {};
 
     try {
@@ -1668,11 +1667,18 @@ var GiftOptions = class extends HTMLElement {
     this.status.textContent = "Salvando...";
 
     try {
+      const currentResponse = await fetch(`${Shopify.routes.root}cart.js`, { cache: "no-store" });
+      if (!currentResponse.ok) throw new Error("Não foi possível conferir a quantidade do item.");
+      const currentCart = await currentResponse.json();
+      const currentLine = currentCart.items?.find((item) => item.key === lineKey);
+      if (!currentLine) throw new Error("O carrinho mudou. Atualize a página antes de escolher a embalagem.");
+
       const response = await fetch(`${Shopify.routes.root}cart/change.js`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          line: lineNumber,
+          id: currentLine.key,
+          quantity: currentLine.quantity,
           properties
         })
       });
@@ -1683,7 +1689,10 @@ var GiftOptions = class extends HTMLElement {
         throw new Error(cartContent.description || "Não foi possível salvar as opções do presente.");
       }
 
-      const updatedLineItem = cartContent.items?.[lineNumber - 1];
+      const updatedLineItem = cartContent.items?.find((item) =>
+        Number(item.variant_id) === Number(currentLine.variant_id) &&
+        JSON.stringify(Object.entries(item.properties || {}).sort()) === JSON.stringify(Object.entries(properties).sort())
+      );
 
       if (updatedLineItem) {
         this.setAttribute("data-line-key", updatedLineItem.key);
