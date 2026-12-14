@@ -88,7 +88,18 @@
       }
     </script>
 
-    {%- comment -%}Brindes pausados durante a Chic Friday 2026: nao carregar a automacao de inclusao de chaveiro/bandeja.{%- endcomment -%}
+    <script>window.AdulaAutoGiftsEnabled = false;</script>
+    <script type="application/json" id="adula-retired-gifts-messages">
+      {
+        "title": {{ "adula_retired_gifts.title" | t | json }},
+        "explanation": {{ "adula_retired_gifts.explanation" | t | json }},
+        "keep": {{ "adula_retired_gifts.keep" | t | json }},
+        "remove": {{ "adula_retired_gifts.remove" | t | json }},
+        "cancel": {{ "adula_retired_gifts.cancel" | t | json }},
+        "error": {{ "adula_retired_gifts.error" | t | json }}
+      }
+    </script>
+    <script src="{{ 'adula-retired-gifts.js' | asset_url }}" defer></script>
     <script src="{{ 'adula-video-carousel-focus.js' | asset_url }}" defer></script>
     <script type="module" src="{{ 'vendor.min.js' | asset_url }}"></script>
     <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
@@ -157,3 +168,5 @@
     </main>
   </body>
 </html>
+
+

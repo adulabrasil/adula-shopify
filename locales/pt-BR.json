@@ -514,5 +514,13 @@
       },
       "product_subtotal": "Subtotal do produto"
     }
+  },
+  "adula_retired_gifts": {
+    "title": "Confira a bandeja no seu carrinho",
+    "explanation": "A Bandeja de Joias em Veludo não é um brinde e será cobrada. Você deseja comprá-la ou removê-la do carrinho?",
+    "keep": "Sim, quero comprar a bandeja",
+    "remove": "Remover a bandeja do carrinho",
+    "cancel": "Voltar ao carrinho",
+    "error": "Não foi possível conferir o carrinho. Volte ao carrinho e tente novamente antes de finalizar."
   }
 }
