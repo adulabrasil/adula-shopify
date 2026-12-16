@@ -118,7 +118,17 @@
         "show_country_flag": false,
         "show_locale_selector": false,
         "transparent_header_text_color": "#ffffff",
-        "preserve_logo_colors": true
+        "preserve_logo_colors": true,
+        "enable_featured_menu_colors": true,
+        "featured_menu_collection_1": "bedazzling",
+        "featured_menu_collection_2": "mixes-adula",
+        "featured_menu_background": "#861B25",
+        "featured_menu_hover_background": "#650E19",
+        "featured_menu_stores_background": "#532E1D",
+        "featured_menu_desktop_height": 32,
+        "featured_menu_mobile_height": 56,
+        "featured_menu_radius": 6,
+        "featured_menu_gap": 8
       }
     }
   },
@@ -127,5 +137,3 @@
     "header"
   ]
 }
-
-

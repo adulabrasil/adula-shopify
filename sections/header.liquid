@@ -673,6 +673,89 @@
     font-weight: 700;
   }
 
+
+  #shopify-section-{{ section.id }} .header__primary-nav .header__primary-nav-link--stores {
+    display: inline-flex;
+    align-items: center;
+    min-height: {{ section.settings.featured_menu_desktop_height }}px;
+    padding: 0.42rem 0.68rem;
+    border-radius: {{ section.settings.featured_menu_radius }}px;
+    background: {{ section.settings.featured_menu_stores_background }};
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    line-height: 1.2;
+  }
+  #shopify-section-{{ section.id }} .header__primary-nav .header__primary-nav-link--stores:is(:hover, :focus-visible) {
+    background: {{ section.settings.featured_menu_stores_background }};
+    color: #ffffff;
+  }
+  #sidebar-menu .header-sidebar__main-panel .header-sidebar__linklist-button--stores {
+    display: flex;
+    align-items: center;
+    min-height: {{ section.settings.featured_menu_mobile_height }}px;
+    margin-block: {{ section.settings.featured_menu_gap | divided_by: 2.0 }}px;
+    padding: 0.9rem 1rem;
+    border-radius: {{ section.settings.featured_menu_radius }}px;
+    background: {{ section.settings.featured_menu_stores_background }};
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    line-height: 1.3;
+  }
+  {%- if section.settings.enable_featured_menu_colors -%}
+    {%- capture featured_menu_urls -%}{{ section.settings.featured_menu_collection_1.url }}|{{ section.settings.featured_menu_collection_2.url }}{%- endcapture -%}
+    {%- assign featured_menu_urls = featured_menu_urls | split: '|' -%}
+    {%- for featured_menu_url in featured_menu_urls -%}
+      {%- if featured_menu_url != blank -%}
+        #shopify-section-{{ section.id }} .header__primary-nav .header__primary-nav-link:is([href="{{ featured_menu_url }}"], [data-follow-link="{{ featured_menu_url }}"]) {
+          display: inline-flex;
+          align-items: center;
+          min-height: {{ section.settings.featured_menu_desktop_height }}px;
+          padding: 0.42rem 0.68rem;
+          border-radius: {{ section.settings.featured_menu_radius }}px;
+          background: {{ section.settings.featured_menu_background }};
+          color: #ffffff;
+          font-weight: 700;
+          letter-spacing: 0.035em;
+          line-height: 1.2;
+        }
+        #shopify-section-{{ section.id }} .header__primary-nav-item:has(> .header__primary-nav-link[href="{{ featured_menu_url }}"])::before {
+          display: none;
+        }
+        #shopify-section-{{ section.id }} .header__primary-nav-item:has(> .header__primary-nav-link[href="{{ featured_menu_url }}"]) {
+          margin-inline-start: {{ section.settings.featured_menu_gap }}px;
+        }
+        #sidebar-menu .header-sidebar__main-panel .header-sidebar__linklist-button[href="{{ featured_menu_url }}"] {
+          display: flex;
+          align-items: center;
+          min-height: {{ section.settings.featured_menu_mobile_height }}px;
+          margin-block: {{ section.settings.featured_menu_gap | divided_by: 2.0 }}px;
+          padding: 0.9rem 1rem;
+          border-radius: {{ section.settings.featured_menu_radius }}px;
+          background: {{ section.settings.featured_menu_background }};
+          color: #ffffff;
+          font-weight: 700;
+          letter-spacing: 0.035em;
+          line-height: 1.3;
+        }
+        #sidebar-menu .header-sidebar__main-panel li:has(> .header-sidebar__linklist-button[href="{{ featured_menu_url }}"]) {
+          border-block-start-width: 0;
+        }
+        #shopify-section-{{ section.id }} .header__primary-nav .header__primary-nav-link:is([href="{{ featured_menu_url }}"], [data-follow-link="{{ featured_menu_url }}"]):is(:hover, :focus-visible),
+        #sidebar-menu .header-sidebar__main-panel .header-sidebar__linklist-button[href="{{ featured_menu_url }}"]:is(:hover, :focus-visible) {
+          background: {{ section.settings.featured_menu_hover_background }};
+          color: #ffffff;
+        }
+        #shopify-section-{{ section.id }} .header__primary-nav .header__primary-nav-link:is([href="{{ featured_menu_url }}"], [data-follow-link="{{ featured_menu_url }}"]):focus-visible,
+        #sidebar-menu .header-sidebar__main-panel .header-sidebar__linklist-button[href="{{ featured_menu_url }}"]:focus-visible {
+          outline: 2px solid {{ section.settings.featured_menu_background }};
+          outline-offset: 3px;
+        }
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
 </style>
 
 <height-observer variable="header">
@@ -1123,6 +1206,17 @@
   "class": "shopify-section--header",
   "tag": "header",
   "settings": [
+    {"type": "header", "content": "Destaques do menu"},
+    {"type": "checkbox", "id": "enable_featured_menu_colors", "label": "Ativar destaques de Natal no menu", "default": false},
+    {"type": "collection", "id": "featured_menu_collection_1", "label": "Primeira coleção em destaque"},
+    {"type": "collection", "id": "featured_menu_collection_2", "label": "Segunda coleção em destaque"},
+    {"type": "color", "id": "featured_menu_background", "label": "Fundo dos destaques", "default": "#861B25"},
+    {"type": "color", "id": "featured_menu_hover_background", "label": "Fundo ao passar o mouse", "default": "#650E19"},
+    {"type": "color", "id": "featured_menu_stores_background", "label": "Fundo de Nossas Lojas", "default": "#532E1D"},
+    {"type": "range", "id": "featured_menu_desktop_height", "label": "Altura dos botões no desktop", "unit": "px", "min": 28, "max": 48, "step": 2, "default": 32},
+    {"type": "range", "id": "featured_menu_mobile_height", "label": "Altura dos botões no mobile", "unit": "px", "min": 44, "max": 72, "step": 2, "default": 56},
+    {"type": "range", "id": "featured_menu_radius", "label": "Arredondamento dos botões", "unit": "px", "min": 0, "max": 12, "step": 1, "default": 6},
+    {"type": "range", "id": "featured_menu_gap", "label": "Espaçamento entre os destaques", "unit": "px", "min": 4, "max": 16, "step": 2, "default": 8},
     {
       "type": "color_scheme",
       "id": "color_scheme",
@@ -1518,6 +1612,8 @@
   ]
 }
 {% endschema %}
+
+
 
 
 
